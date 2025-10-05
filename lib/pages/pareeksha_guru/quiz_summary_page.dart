@@ -41,9 +41,10 @@ class QuizSummaryPage extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                  const SizedBox(height: 20),
                   // Success Icon
                   Container(
                     width: 120,
@@ -84,7 +85,7 @@ class QuizSummaryPage extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 40),
+                  const SizedBox(height: 24),
 
                   // Quiz Details Card
                   Container(
@@ -124,38 +125,44 @@ class QuizSummaryPage extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 16),
 
                   // Motivational Message
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: const Color(0xFF6B73FF).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: Column(
+                    child: Row(
                       children: [
                         const Text(
                           '🎉',
-                          style: TextStyle(fontSize: 40),
+                          style: TextStyle(fontSize: 32),
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          _getMotivationalMessage(percentage),
-                          style: const TextStyle(
-                            fontSize: 16,
-                            color: Color(0xFF6B73FF),
-                            fontWeight: FontWeight.w600,
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            _getMotivationalMessage(percentage),
+                            style: const TextStyle(
+                              fontSize: 14,
+                              color: Color(0xFF6B73FF),
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                          textAlign: TextAlign.center,
                         ),
                       ],
                     ),
                   ),
+
+                  const SizedBox(height: 16),
                 ],
+                ),
               ),
             ),
+
+            const SizedBox(height: 16),
 
             // Action Buttons
             Column(
@@ -175,28 +182,6 @@ class QuizSummaryPage extends StatelessWidget {
                       'Generate Another Quiz',
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Color(0xFF6B73FF)),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    onPressed: () => _reviewLikedQuestions(context),
-                    child: const Text(
-                      'Review Liked Questions',
-                      style: TextStyle(
-                        color: Color(0xFF6B73FF),
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
@@ -295,32 +280,4 @@ class QuizSummaryPage extends StatelessWidget {
     );
   }
 
-  void _reviewLikedQuestions(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Review Liked Questions'),
-        content: Text(
-            'You liked $likedQuestions questions. This feature will show you all the questions you marked as favorites for further study.'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              // TODO: Implement review functionality
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Review feature coming soon!'),
-                ),
-              );
-            },
-            child: const Text('View Questions'),
-          ),
-        ],
-      ),
-    );
-  }
 }

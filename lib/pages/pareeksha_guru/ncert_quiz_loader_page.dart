@@ -42,7 +42,7 @@ class _NCERTQuizLoaderPageState extends State<NCERTQuizLoaderPage>
     );
 
     _progressController = AnimationController(
-      duration: const Duration(seconds: 15),
+      duration: const Duration(seconds: 20),
       vsync: this,
     );
 
@@ -84,15 +84,15 @@ class _NCERTQuizLoaderPageState extends State<NCERTQuizLoaderPage>
 
     // Make API call immediately
     _makeAPICall();
-    
-    // Navigate after exactly 15 seconds
-    Timer(const Duration(seconds: 15), () {
+
+    // Navigate after exactly 30 seconds
+    Timer(const Duration(seconds: 30), () {
       if (mounted) {
         final quizDataWithAPI = Map<String, String>.from(widget.quizData);
         if (apiResponse != null) {
           quizDataWithAPI['apiResponse'] = json.encode(apiResponse);
         }
-        
+
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
@@ -107,12 +107,22 @@ class _NCERTQuizLoaderPageState extends State<NCERTQuizLoaderPage>
 
   Future<void> _makeAPICall() async {
     try {
-      final response = await http.post(
-        Uri.parse('https://mcf0c3q9-4000.inc1.devtunnels.ms/api/v1/shikshak-mitra/generation-questions'),
+      final response = await http
+          .post(
+        Uri.parse(
+            'https://mcf0c3q9-4000.inc1.devtunnels.ms/api/v1/shikshak-mitra/generation-questions'),
         headers: {'Content-Type': 'application/json'},
         body: json.encode({
-          'question': 'Generate questions related to ${widget.quizData['chapter']}'
+          'question':
+              'Generate questions related to ${widget.quizData['chapter']}'
         }),
+      )
+          .timeout(
+        const Duration(seconds: 28),
+        onTimeout: () {
+          print('API request timed out');
+          throw TimeoutException('Request timed out');
+        },
       );
 
       if (response.statusCode == 200) {
